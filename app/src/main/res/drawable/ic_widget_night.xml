@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Lunar glow halo -->
+    <path android:pathData="M12,2a10,10 0,1 1,0 20a10,10 0,1 1,0 -20z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="11.5"
+                android:centerY="12"
+                android:gradientRadius="10"
+                android:type="radial">
+                <item android:color="#66FFF1B8" android:offset="0.3" />
+                <item android:color="#0060A5FA" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle earthshine orb -->
+    <path
+        android:fillColor="#265889C8"
+        android:pathData="M12.2,5.5a6.5,6.5 0,1 1,0 13a6.5,6.5 0,1 1,0 -13z" />
+
+    <!-- 3D glowing crescent moon -->
+    <path android:pathData="M13.5,5.2C9.8,5.2 6.8,8.2 6.8,11.9C6.8,15.6 9.8,18.6 13.5,18.6C15.6,18.6 17.5,17.6 18.8,16.0C18.1,16.2 17.3,16.3 16.5,16.3C12.8,16.3 9.8,13.3 9.8,9.6C9.8,7.8 10.5,6.2 11.6,5.1C12.2,5.2 12.8,5.2 13.5,5.2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="8.8"
+                android:centerY="11.0"
+                android:gradientRadius="10"
+                android:type="radial">
+                <item android:color="#FFFFFF" android:offset="0.0" />
+                <item android:color="#FFF5C8" android:offset="0.4" />
+                <item android:color="#FFD56B" android:offset="0.82" />
+                <item android:color="#F0AE30" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Diamond starlight glint -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M5.6,4.0L6.1,5.4L7.5,5.9L6.1,6.4L5.6,7.8L5.1,6.4L3.7,5.9L5.1,5.4Z" />
+    <path
+        android:fillColor="#E0F4FF"
+        android:pathData="M18.6,6.0L19.0,7.0L20.0,7.4L19.0,7.8L18.6,8.8L18.2,7.8L17.2,7.4L18.2,7.0Z" />
+</vector>

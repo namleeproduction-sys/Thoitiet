@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/vec_widget_fog">
+    <target
+        android:name="clouds_far_group"
+        android:animation="@animator/anim_drift_cycle_380_34s" />
+    <target
+        android:name="fog_layer_1"
+        android:animation="@animator/anim_fog_sway_x" />
+    <target
+        android:name="fog_layer_2"
+        android:animation="@animator/anim_fog_sway_x_opp" />
+    <target
+        android:name="fog_layer_3"
+        android:animation="@animator/anim_fog_sway_x" />
+</animated-vector>

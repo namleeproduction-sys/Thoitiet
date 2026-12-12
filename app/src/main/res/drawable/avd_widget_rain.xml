@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/vec_widget_rain">
+    <target
+        android:name="clouds_far_group"
+        android:animation="@animator/anim_drift_cycle_380_34s" />
+    <target
+        android:name="rain_far_group"
+        android:animation="@animator/anim_rain_far_y" />
+    <target
+        android:name="rain_far_group"
+        android:animation="@animator/anim_rain_far_x" />
+    <target
+        android:name="rain_mid_group"
+        android:animation="@animator/anim_rain_mid_y" />
+    <target
+        android:name="rain_mid_group"
+        android:animation="@animator/anim_rain_mid_x" />
+</animated-vector>

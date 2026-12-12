@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 1. Atmospheric solar corona bloom -->
+    <path android:pathData="M42,20a25,25 0,1 1,0 50a25,25 0,1 1,0 -50z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="42"
+                android:centerY="45"
+                android:gradientRadius="25"
+                android:type="radial">
+                <item android:color="#88FFE875" android:offset="0.35" />
+                <item android:color="#33FFB700" android:offset="0.7" />
+                <item android:color="#00FFB700" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 2. Futuristic subtle optical solar halo ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M42,27.5a17.5,17.5 0,1 1,0 35a17.5,17.5 0,1 1,0 -35z"
+        android:strokeAlpha="0.30"
+        android:strokeColor="#FFF9D6"
+        android:strokeWidth="0.9" />
+
+    <!-- 3. 3D Volumetric Sun Sphere (offset radial specular lighting) -->
+    <path android:pathData="M42,30.5a14.5,14.5 0,1 1,0 29a14.5,14.5 0,1 1,0 -29z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="37.2"
+                android:centerY="38.8"
+                android:gradientRadius="21"
+                android:type="radial">
+                <item android:color="#FFFFF7" android:offset="0.0" />
+                <item android:color="#FFE44D" android:offset="0.32" />
+                <item android:color="#FFAE00" android:offset="0.72" />
+                <item android:color="#F56A00" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 4. Sun glossy specular highlight crescent -->
+    <path android:pathData="M37.5,33.5a5.2,3.4 0,1 1,0 6.8a5.2,3.4 0,1 1,0 -6.8z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="37.5"
+                android:centerY="36.9"
+                android:gradientRadius="5.2"
+                android:type="radial">
+                <item android:color="#B3FFFFFF" android:offset="0.0" />
+                <item android:color="#00FFFFFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 5. Floating 3D Cloud Soft Cast Shadow -->
+    <path android:pathData="M38,72.5h33c7.2,0 13,2.2 13,5.2c0,3 -5.8,5.5 -13,5.5H38c-7.2,0 -11.5,-2.4 -11.5,-5.5C26.5,74.8 30.8,72.5 38,72.5z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="55.5"
+                android:centerY="77.5"
+                android:gradientRadius="28"
+                android:type="radial">
+                <item android:color="#54061E54" android:offset="0.0" />
+                <item android:color="#00061E54" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 6. 3D Frosted Spatial Glass Cloud (clipped volumetric shading layers) -->
+    <group>
+        <clip-path android:pathData="M39.0,75.0H70.5C77.4,75.0 83.0,69.4 83.0,62.5C83.0,56.05 78.08,50.74 71.78,50.1C69.85,43.36 63.65,38.4 56.28,38.4C47.52,38.4 40.4,45.36 40.14,54.04C34.45,54.63 30.0,59.45 30.0,65.3C30.0,70.65 34.03,75.0 39.0,75.0Z" />
+
+        <!-- Frosted translucent glass base -->
+        <path android:pathData="M28,36h58v42h-58z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="58"
+                    android:endY="75"
+                    android:startX="52"
+                    android:startY="38"
+                    android:type="linear">
+                    <item android:color="#D9F5FBFF" android:offset="0.0" />
+                    <item android:color="#E8E8F4FF" android:offset="0.58" />
+                    <item android:color="#F2CBE2F8" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Subsurface warm sun glow refracting through upper-left frosted glass cloud -->
+        <path android:pathData="M26,34h36v36h-36z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:centerX="43.5"
+                    android:centerY="48.5"
+                    android:gradientRadius="18.5"
+                    android:type="radial">
+                    <item android:color="#99FFE070" android:offset="0.0" />
+                    <item android:color="#40FFCC4D" android:offset="0.55" />
+                    <item android:color="#00FFCC4D" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Main upper 3D volumetric dome lighting -->
+        <path android:pathData="M38,37h37v34h-37z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:centerX="54.5"
+                    android:centerY="46.5"
+                    android:gradientRadius="19"
+                    android:type="radial">
+                    <item android:color="#F7FFFFFF" android:offset="0.0" />
+                    <item android:color="#80F0F8FF" android:offset="0.55" />
+                    <item android:color="#00D9ECFF" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Left shoulder 3D dome puff -->
+        <path android:pathData="M28,51h26v24h-26z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:centerX="39.5"
+                    android:centerY="60.5"
+                    android:gradientRadius="13"
+                    android:type="radial">
+                    <item android:color="#F2FFFFFF" android:offset="0.0" />
+                    <item android:color="#00E2F0FF" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Right shoulder 3D dome puff -->
+        <path android:pathData="M56,48h28v27h-28z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:centerX="69.5"
+                    android:centerY="57.5"
+                    android:gradientRadius="14"
+                    android:type="radial">
+                    <item android:color="#EBFFFFFF" android:offset="0.0" />
+                    <item android:color="#00CCE4FA" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Soft underside ambient occlusion bounce shadow for 3D mass -->
+        <path android:pathData="M28,63h58v14h-58z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="56"
+                    android:endY="75.5"
+                    android:startX="56"
+                    android:startY="64"
+                    android:type="linear">
+                    <item android:color="#006A96CC" android:offset="0.0" />
+                    <item android:color="#5C5082BC" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+
+    <!-- 7. Futuristic VisionOS frosted glass edge highlight stroke -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39.0,75.0H70.5C77.4,75.0 83.0,69.4 83.0,62.5C83.0,56.05 78.08,50.74 71.78,50.1C69.85,43.36 63.65,38.4 56.28,38.4C47.52,38.4 40.4,45.36 40.14,54.04C34.45,54.63 30.0,59.45 30.0,65.3C30.0,70.65 34.03,75.0 39.0,75.0Z"
+        android:strokeWidth="0.95">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="56"
+                android:endY="75"
+                android:startX="56"
+                android:startY="38.4"
+                android:type="linear">
+                <item android:color="#D9FFFFFF" android:offset="0.0" />
+                <item android:color="#52FFFFFF" android:offset="0.6" />
+                <item android:color="#26A8D5FF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>

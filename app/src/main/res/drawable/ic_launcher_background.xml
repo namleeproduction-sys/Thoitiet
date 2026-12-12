@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Deep futuristic cerulean-to-aero sky base -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="88"
+                android:endY="108"
+                android:startX="18"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#0830A8" android:offset="0.0" />
+                <item android:color="#0E6FFF" android:offset="0.48" />
+                <item android:color="#22BEFF" android:offset="0.86" />
+                <item android:color="#5EE2FF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Warm solar atmospheric light bloom upper-left -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="34"
+                android:centerY="34"
+                android:gradientRadius="56"
+                android:type="radial">
+                <item android:color="#4DFFE680" android:offset="0.0" />
+                <item android:color="#2466D9FF" android:offset="0.52" />
+                <item android:color="#000E6FFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Luminous futuristic horizon glow band at lower edge -->
+    <path android:pathData="M0,54h108v54h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="62"
+                android:centerY="102"
+                android:gradientRadius="56"
+                android:type="radial">
+                <item android:color="#4DA8F6FF" android:offset="0.0" />
+                <item android:color="#0022BEFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

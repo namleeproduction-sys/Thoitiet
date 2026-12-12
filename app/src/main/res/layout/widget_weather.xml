@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_bg_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_widget_sky" />
+
+    <ProgressBar
+        android:id="@+id/widget_fx_sunny"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/avd_widget_sunny"
+        android:indeterminateOnly="true"
+        android:maxHeight="2000dp"
+        android:maxWidth="2000dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/widget_fx_partly_cloudy"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/avd_widget_partly_cloudy"
+        android:indeterminateOnly="true"
+        android:maxHeight="2000dp"
+        android:maxWidth="2000dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="visible" />
+
+    <ProgressBar
+        android:id="@+id/widget_fx_cloudy"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/avd_widget_cloudy"
+        android:indeterminateOnly="true"
+        android:maxHeight="2000dp"
+        android:maxWidth="2000dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/widget_fx_fog"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/avd_widget_fog"
+        android:indeterminateOnly="true"
+        android:maxHeight="2000dp"
+        android:maxWidth="2000dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/widget_fx_rain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/avd_widget_rain"
+        android:indeterminateOnly="true"
+        android:maxHeight="2000dp"
+        android:maxWidth="2000dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/widget_fx_heavy_rain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/avd_widget_heavy_rain"
+        android:indeterminateOnly="true"
+        android:maxHeight="2000dp"
+        android:maxWidth="2000dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/widget_fx_storm"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/avd_widget_storm"
+        android:indeterminateOnly="true"
+        android:maxHeight="2000dp"
+        android:maxWidth="2000dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/widget_fx_night_clear"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/avd_widget_night_clear"
+        android:indeterminateOnly="true"
+        android:maxHeight="2000dp"
+        android:maxWidth="2000dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/widget_fx_night_cloudy"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/avd_widget_night_cloudy"
+        android:indeterminateOnly="true"
+        android:maxHeight="2000dp"
+        android:maxWidth="2000dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/widget_content_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp">
+
+        <!-- Row 1: Location pin + Name (Left) | Weather condition + Weather icon + Refresh (Right) -->
+        <LinearLayout
+            android:id="@+id/widget_header_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/widget_location_pin"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_widget_pin" />
+
+            <TextView
+                android:id="@+id/widget_location"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:paddingEnd="6dp"
+                android:singleLine="true"
+                android:text="TP. Hà Nội"
+                android:textColor="#FFFFFF"
+                android:textSize="14dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_condition"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:paddingEnd="5dp"
+                android:singleLine="true"
+                android:text="Hầu hết nhiều mây"
+                android:textColor="#F4F9FF"
+                android:textSize="12dp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/widget_weather_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@string/cd_weather_icon"
+                android:src="@drawable/ic_widget_partly_cloudy" />
+        </LinearLayout>
+
+        <!-- Proportional vertical spacer 1 (FrameLayout is RemoteView-safe) -->
+        <FrameLayout
+            android:id="@+id/widget_spacer_1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Row 2: Large Current Temperature (Left) | AQI Summary (Right) -->
+        <LinearLayout
+            android:id="@+id/widget_main_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="--°"
+                android:textColor="#FFFFFF"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_aqi_summary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:paddingStart="8dp"
+                android:singleLine="true"
+                android:text="Chất lượng không khí: -- · Tốt"
+                android:textColor="#F4F9FF"
+                android:textSize="11.5dp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Proportional vertical spacer 2 -->
+        <FrameLayout
+            android:id="@+id/widget_spacer_2"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Row 3: Optional 4 Dynamic User-Selected Metric Pills -->
+        <LinearLayout
+            android:id="@+id/widget_metrics_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="2dp"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:id="@+id/widget_metric_slot_1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_widget_chip"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="3dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp">
+
+                <TextView
+                    android:id="@+id/widget_metric_label_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="Cảm nhận"
+                    android:textColor="#DCEBFF"
+                    android:textSize="8.5dp" />
+
+                <TextView
+                    android:id="@+id/widget_metric_value_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="--°"
+                    android:textColor="#FFC145"
+                    android:textSize="10.5dp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/widget_metric_slot_2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_widget_chip"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="3dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp">
+
+                <TextView
+                    android:id="@+id/widget_metric_label_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="UV"
+                    android:textColor="#DCEBFF"
+                    android:textSize="8.5dp" />
+
+                <TextView
+                    android:id="@+id/widget_metric_value_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="--"
+                    android:textColor="#FB923C"
+                    android:textSize="10.5dp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/widget_metric_slot_3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_widget_chip"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="3dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp">
+
+                <TextView
+                    android:id="@+id/widget_metric_label_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="Độ ẩm"
+                    android:textColor="#DCEBFF"
+                    android:textSize="8.5dp" />
+
+                <TextView
+                    android:id="@+id/widget_metric_value_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="--%"
+                    android:textColor="#7DD3FC"
+                    android:textSize="10.5dp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/widget_metric_slot_4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_widget_chip"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="3dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="3dp">
+
+                <TextView
+                    android:id="@+id/widget_metric_label_4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="Gió"
+                    android:textColor="#DCEBFF"
+                    android:textSize="8.5dp" />
+
+                <TextView
+                    android:id="@+id/widget_metric_value_4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="--"
+                    android:textColor="#5CE1B8"
+                    android:textSize="10.5dp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Proportional vertical spacer 3 -->
+        <FrameLayout
+            android:id="@+id/widget_spacer_3"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Row 4: Optional Bottom Footer Row -->
+        <LinearLayout
+            android:id="@+id/widget_footer_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="2dp"
+            android:visibility="visible">
+
+            <TextView
+                android:id="@+id/widget_footer_summary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:paddingEnd="6dp"
+                android:singleLine="true"
+                android:text="Chạm để mở Thời tiết"
+                android:textColor="#E8F3FF"
+                android:textSize="9.5dp" />
+
+            <TextView
+                android:id="@+id/widget_solar_times"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="☀ 05:45–18:00"
+                android:textColor="#FFE9B8"
+                android:textSize="9.5dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

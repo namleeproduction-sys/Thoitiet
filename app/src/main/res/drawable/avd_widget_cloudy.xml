@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/vec_widget_cloudy">
+    <target
+        android:name="clouds_far_group"
+        android:animation="@animator/anim_drift_cycle_380_34s" />
+    <target
+        android:name="clouds_near_group"
+        android:animation="@animator/anim_drift_cycle_380_18s" />
+    <target
+        android:name="clouds_near_group"
+        android:animation="@animator/anim_cloud_bob_y" />
+</animated-vector>

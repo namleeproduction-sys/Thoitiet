@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Thời tiết</string>
+    <string name="widget_name">Thời tiết 4x2</string>
+    <string name="widget_description">Hiển thị nhiệt độ, cảm nhận, UV, độ ẩm, gió và chất lượng không khí AQI trực tiếp trên màn hình chính.</string>
+    <string name="nav_weather">Thời tiết</string>
+    <string name="nav_locations">Địa điểm</string>
+    <string name="nav_widget">Tiện ích</string>
+    <string name="cd_refresh">Cập nhật thời tiết</string>
+    <string name="cd_locate_gps">Định vị GPS hiện tại</string>
+    <string name="cd_search_city">Tìm kiếm tỉnh thành Việt Nam</string>
+    <string name="cd_clear_search">Xóa từ khóa tìm kiếm</string>
+    <string name="cd_remove_city">Xóa địa điểm đã lưu</string>
+    <string name="cd_vietnam_hero">Cảnh hoàng hôn núi đá vôi Việt Nam</string>
+    <string name="cd_weather_icon">Biểu tượng thời tiết</string>
+    <string name="cd_settings">Mở cài đặt</string>
+    <string name="cd_back">Quay lại</string>
+</resources>

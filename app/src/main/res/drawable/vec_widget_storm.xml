@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="160dp"
+    android:viewportWidth="360"
+    android:viewportHeight="160">
+
+    <!-- Radial intra-cloud lightning sheet flash -->
+    <path
+        android:name="lightning_flash_path"
+        android:fillAlpha="0.0"
+        android:pathData="M248,38 m-140,0 a140,140 0 1,0 280,0 a140,140 0 1,0 -280,0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:centerX="248" android:centerY="38" android:gradientRadius="140" android:type="radial">
+                <item android:color="#99C2E0FF" android:offset="0.0" />
+                <item android:color="#3EC4B8FF" android:offset="0.48" />
+                <item android:color="#00C4B8FF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Dark brooding thunderhead deck (18s seamless conveyor) -->
+    <group android:name="clouds_near_group">
+        <path android:pathData="M94,32 m-58,0 a58,58 0 1,0 116,0 a58,58 0 1,0 -116,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="94" android:centerY="32" android:gradientRadius="58" android:type="radial">
+                    <item android:color="#527C97BE" android:offset="0.0" />
+                    <item android:color="#24536E96" android:offset="0.54" />
+                    <item android:color="#00536E96" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M204,26 m-64,0 a64,64 0 1,0 128,0 a64,64 0 1,0 -128,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="204" android:centerY="26" android:gradientRadius="64" android:type="radial">
+                    <item android:color="#5C8AA6CC" android:offset="0.0" />
+                    <item android:color="#2A536E96" android:offset="0.55" />
+                    <item android:color="#00536E96" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M308,34 m-56,0 a56,56 0 1,0 112,0 a56,56 0 1,0 -112,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="308" android:centerY="34" android:gradientRadius="56" android:type="radial">
+                    <item android:color="#527C97BE" android:offset="0.0" />
+                    <item android:color="#24536E96" android:offset="0.55" />
+                    <item android:color="#00536E96" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Twin (-380) -->
+        <path android:pathData="M-286,32 m-58,0 a58,58 0 1,0 116,0 a58,58 0 1,0 -116,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="-286" android:centerY="32" android:gradientRadius="58" android:type="radial">
+                    <item android:color="#527C97BE" android:offset="0.0" />
+                    <item android:color="#24536E96" android:offset="0.54" />
+                    <item android:color="#00536E96" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M-176,26 m-64,0 a64,64 0 1,0 128,0 a64,64 0 1,0 -128,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="-176" android:centerY="26" android:gradientRadius="64" android:type="radial">
+                    <item android:color="#5C8AA6CC" android:offset="0.0" />
+                    <item android:color="#2A536E96" android:offset="0.55" />
+                    <item android:color="#00536E96" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M-72,34 m-56,0 a56,56 0 1,0 112,0 a56,56 0 1,0 -112,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="-72" android:centerY="34" android:gradientRadius="56" android:type="radial">
+                    <item android:color="#527C97BE" android:offset="0.0" />
+                    <item android:color="#24536E96" android:offset="0.55" />
+                    <item android:color="#00536E96" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+
+    <!-- Primary multi-branch forked bolt A -->
+    <path
+        android:name="lightning_a_glow"
+        android:pathData="M268,20 L256,42 L264,46 L248,74 L257,78 L242,114 M256,42 L240,60 L236,74 M248,74 L264,92 L268,108"
+        android:strokeAlpha="0.0"
+        android:strokeColor="#99BCE6FF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6.5" />
+    <path
+        android:name="lightning_a_core"
+        android:pathData="M268,20 L256,42 L264,46 L248,74 L257,78 L242,114 M256,42 L240,60 M248,74 L264,92"
+        android:strokeAlpha="0.0"
+        android:strokeColor="#FFFDF5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.9" />
+
+    <!-- Secondary distant forked bolt B -->
+    <path
+        android:name="lightning_b_glow"
+        android:pathData="M118,22 L110,44 L117,48 L104,76 L112,80 L100,108 M110,44 L98,62"
+        android:strokeAlpha="0.0"
+        android:strokeColor="#88B5D8FF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5.0" />
+    <path
+        android:name="lightning_b_core"
+        android:pathData="M118,22 L110,44 L117,48 L104,76 L112,80 L100,108 M110,44 L98,62"
+        android:strokeAlpha="0.0"
+        android:strokeColor="#F4FAFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.5" />
+
+    <!-- Far tapered storm rain layer (1080ms, dx=-38, dy=176; twin at x+38, y-176) -->
+    <group android:name="rain_far_group">
+        <path
+            android:fillColor="#48C6E3FF"
+            android:pathData="
+                M30,16 L26.7,30.0 L27.5,30.2 Z
+                M78,86 L74.7,100.0 L75.5,100.2 Z
+                M126,34 L122.7,48.0 L123.5,48.2 Z
+                M176,112 L172.7,126.0 L173.5,126.2 Z
+                M226,24 L222.7,38.0 L223.5,38.2 Z
+                M276,92 L272.7,106.0 L273.5,106.2 Z
+                M326,42 L322.7,56.0 L323.5,56.2 Z
+                M68,-160 L64.7,-146.0 L65.5,-145.8 Z
+                M116,-90 L112.7,-76.0 L113.5,-75.8 Z
+                M164,-142 L160.7,-128.0 L161.5,-127.8 Z
+                M214,-64 L210.7,-50.0 L211.5,-49.8 Z
+                M264,-152 L260.7,-138.0 L261.5,-137.8 Z
+                M314,-84 L310.7,-70.0 L311.5,-69.8 Z
+                M364,-134 L360.7,-120.0 L361.5,-119.8 Z" />
+    </group>
+
+    <!-- Mid tapered storm rain layer (760ms, dx=-48, dy=176; twin at x+48, y-176) -->
+    <group android:name="rain_mid_group">
+        <path
+            android:fillColor="#72DCF0FF"
+            android:pathData="
+                M48,22 L42.5,42.0 L43.6,42.3 Z
+                M98,78 L92.5,98.0 L93.6,98.3 Z
+                M148,30 L142.5,50.0 L143.6,50.3 Z
+                M198,98 L192.5,118.0 L193.6,118.3 Z
+                M248,44 L242.5,64.0 L243.6,64.3 Z
+                M298,110 L292.5,130.0 L293.6,130.3 Z
+                M346,28 L340.5,48.0 L341.6,48.3 Z
+                M96,-154 L90.5,-134.0 L91.6,-133.7 Z
+                M146,-98 L140.5,-78.0 L141.6,-77.7 Z
+                M196,-146 L190.5,-126.0 L191.6,-125.7 Z
+                M246,-78 L240.5,-58.0 L241.6,-57.7 Z
+                M296,-132 L290.5,-112.0 L291.6,-111.7 Z
+                M346,-66 L340.5,-46.0 L341.6,-45.7 Z
+                M394,-148 L388.5,-128.0 L389.6,-127.7 Z" />
+    </group>
+
+    <!-- Near fast storm streaks (560ms, dx=-58, dy=176; twin at x+58, y-176) -->
+    <group android:name="rain_near_group">
+        <path
+            android:fillColor="#96EDF7FF"
+            android:pathData="
+                M64,14 L56.2,37.5 L57.7,38.0 Z
+                M126,84 L118.2,107.5 L119.7,108.0 Z
+                M188,28 L180.2,51.5 L181.7,52.0 Z
+                M250,96 L242.2,119.5 L243.7,120.0 Z
+                M312,40 L304.2,63.5 L305.7,64.0 Z
+                M356,104 L348.2,127.5 L349.7,128.0 Z
+                M122,-162 L114.2,-138.5 L115.7,-138.0 Z
+                M184,-92 L176.2,-68.5 L177.7,-68.0 Z
+                M246,-148 L238.2,-124.5 L239.7,-124.0 Z
+                M308,-80 L300.2,-56.5 L301.7,-56.0 Z
+                M370,-136 L362.2,-112.5 L363.7,-112.0 Z
+                M414,-72 L406.2,-48.5 L407.7,-48.0 Z" />
+    </group>
+</vector>

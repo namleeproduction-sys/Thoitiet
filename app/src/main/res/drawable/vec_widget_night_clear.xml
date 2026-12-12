@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="160dp"
+    android:viewportWidth="360"
+    android:viewportHeight="160">
+
+    <!-- Luminous radial moon corona -->
+    <group
+        android:name="moon_halo_group"
+        android:pivotX="306"
+        android:pivotY="30">
+        <path android:pathData="M306,30 m-78,0 a78,78 0 1,0 156,0 a78,78 0 1,0 -156,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="306" android:centerY="30" android:gradientRadius="78" android:type="radial">
+                    <item android:color="#5CDCEBFF" android:offset="0.0" />
+                    <item android:color="#249CC2FF" android:offset="0.45" />
+                    <item android:color="#009CC2FF" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Soft luminous moon orb -->
+        <path android:pathData="M306,30 m-17,0 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="303" android:centerY="27" android:gradientRadius="19" android:type="radial">
+                    <item android:color="#EEF7FAFF" android:offset="0.0" />
+                    <item android:color="#B8DDF0FF" android:offset="0.72" />
+                    <item android:color="#00DDF0FF" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+
+    <!-- Natural circular pinpoint starfield A -->
+    <path
+        android:name="stars_a"
+        android:fillAlpha="0.88"
+        android:fillColor="#F0F7FF"
+        android:pathData="
+            M26,22 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0
+            M84,48 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0
+            M142,20 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0
+            M202,44 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0
+            M252,18 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0
+            M342,68 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+
+    <!-- Natural circular pinpoint starfield B -->
+    <path
+        android:name="stars_b"
+        android:fillAlpha="0.70"
+        android:fillColor="#DCEBFF"
+        android:pathData="
+            M48,54 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0
+            M112,18 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0
+            M168,58 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0
+            M228,24 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0
+            M278,66 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+
+    <!-- Natural circular pinpoint starfield C -->
+    <path
+        android:name="stars_c"
+        android:fillAlpha="0.58"
+        android:fillColor="#CFE2FF"
+        android:pathData="
+            M36,36 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0
+            M66,14 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0
+            M128,40 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0
+            M188,16 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0
+            M242,50 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0
+            M268,36 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0" />
+
+    <!-- Tapered shooting star meteor trail -->
+    <group android:name="shooting_star_group">
+        <path
+            android:name="shooting_star_path"
+            android:fillAlpha="0.0"
+            android:pathData="M210,8 L164,34 L165.4,35.6 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="164" android:startY="34" android:endX="210" android:endY="8" android:type="linear">
+                    <item android:color="#FFFFFFFF" android:offset="0.0" />
+                    <item android:color="#88CFE6FF" android:offset="0.45" />
+                    <item android:color="#00CFE6FF" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

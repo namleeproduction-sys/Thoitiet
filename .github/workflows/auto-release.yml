@@ -1,0 +1,123 @@
+name: Auto Build & Release Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths-ignore:
+      - "README.md"
+      - "docs/**"
+      - "**.md"
+  workflow_dispatch:
+    inputs:
+      release_note:
+        description: "Ghi chú bản cập nhật (tùy chọn)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-auto-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Prepare consistent signing keystore
+        run: |
+          if [ -f "debug.keystore.base64" ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+            echo "Decoded shared debug.keystore for seamless in-place OTA upgrades."
+          fi
+
+      - name: Compute automatic version & changelog
+        id: meta
+        shell: bash
+        run: |
+          VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
+          VERSION_NAME="1.0.${VERSION_CODE}"
+          TAG_NAME="v${VERSION_NAME}+${VERSION_CODE}"
+          APK_NAME="ThoiTiet-v${VERSION_NAME}.apk"
+          PUBLISHED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+
+          CUSTOM_NOTE="${{ github.event.inputs.release_note }}"
+          if [ -n "$CUSTOM_NOTE" ]; then
+            COMMITS="• ${CUSTOM_NOTE}"
+          else
+            COMMITS="$(git log -n 5 --no-merges --pretty=format:'• %s' || echo '• Cập nhật sửa lỗi và nâng cấp tính năng mới.')"
+          fi
+
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
+          echo "tag_name=${TAG_NAME}" >> "$GITHUB_OUTPUT"
+          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "published_at=${PUBLISHED_AT}" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Bản cập nhật tự động v${VERSION_NAME} (Build ${VERSION_CODE})"
+            echo ""
+            echo "Các thay đổi mới nhất:"
+            echo "${COMMITS}"
+            echo ""
+            echo "versionCode: ${VERSION_CODE}"
+          } > release_notes.md
+
+      - name: Ensure Gradle wrapper is executable
+        run: chmod +x ./gradlew
+
+      - name: Build signed APK with embedded GitHub OTA source
+        run: |
+          ./gradlew :app:assembleDebug \
+            -PappVersionCode="${{ steps.meta.outputs.version_code }}" \
+            -PappVersionName="${{ steps.meta.outputs.version_name }}" \
+            -PdefaultGithubRepo="${{ github.repository }}" \
+            --no-daemon
+
+      - name: Prepare APK and update.json manifest
+        run: |
+          mkdir -p release-assets
+          cp app/build/outputs/apk/debug/app-debug.apk "release-assets/${{ steps.meta.outputs.apk_name }}"
+
+          DOWNLOAD_URL="https://github.com/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag_name }}/${{ steps.meta.outputs.apk_name }}"
+          CHANGELOG_SINGLE="$(tr '\n' ' ' < release_notes.md | sed 's/"/\\"/g')"
+
+          cat > release-assets/update.json <<EOF
+          {
+            "versionCode": ${{ steps.meta.outputs.version_code }},
+            "versionName": "${{ steps.meta.outputs.version_name }}",
+            "title": "Thời tiết v${{ steps.meta.outputs.version_name }}",
+            "changelog": "${CHANGELOG_SINGLE}",
+            "updateUrl": "${DOWNLOAD_URL}",
+            "publishedAt": "${{ steps.meta.outputs.published_at }}"
+          }
+          EOF
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag_name }}
+          name: "Thời tiết v${{ steps.meta.outputs.version_name }}"
+          body_path: release_notes.md
+          make_latest: true
+          files: |
+            release-assets/${{ steps.meta.outputs.apk_name }}
+            release-assets/update.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

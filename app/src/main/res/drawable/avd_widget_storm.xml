@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/vec_widget_storm">
+    <target
+        android:name="clouds_near_group"
+        android:animation="@animator/anim_drift_cycle_380_18s" />
+    <target
+        android:name="lightning_flash_path"
+        android:animation="@animator/anim_lightning_flash" />
+    <target
+        android:name="lightning_a_glow"
+        android:animation="@animator/anim_lightning_bolt_a" />
+    <target
+        android:name="lightning_a_core"
+        android:animation="@animator/anim_lightning_bolt_a" />
+    <target
+        android:name="lightning_b_glow"
+        android:animation="@animator/anim_lightning_bolt_b" />
+    <target
+        android:name="lightning_b_core"
+        android:animation="@animator/anim_lightning_bolt_b" />
+    <target
+        android:name="rain_far_group"
+        android:animation="@animator/anim_rain_far_y" />
+    <target
+        android:name="rain_far_group"
+        android:animation="@animator/anim_rain_far_x" />
+    <target
+        android:name="rain_mid_group"
+        android:animation="@animator/anim_rain_mid_y" />
+    <target
+        android:name="rain_mid_group"
+        android:animation="@animator/anim_rain_mid_x" />
+    <target
+        android:name="rain_near_group"
+        android:animation="@animator/anim_rain_near_y" />
+    <target
+        android:name="rain_near_group"
+        android:animation="@animator/anim_rain_near_x" />
+</animated-vector>

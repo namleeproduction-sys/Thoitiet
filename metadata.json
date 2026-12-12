@@ -1,0 +1,6 @@
+{
+  "name": "Thời tiết",
+  "description": "Ứng dụng dự báo thời tiết Việt Nam chuẩn xác với định vị GPS, chỉ số UV, độ ẩm, gió, áp suất, tầm nhìn, biểu đồ Bình minh - Hoàng hôn, chất lượng không khí AQI và widget màn hình chính.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

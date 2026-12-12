@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="160dp"
+    android:viewportWidth="360"
+    android:viewportHeight="160">
+
+    <!-- Upper soft rain clouds (34s seamless conveyor) -->
+    <group android:name="clouds_far_group">
+        <path android:pathData="M96,34 m-50,0 a50,50 0 1,0 100,0 a50,50 0 1,0 -100,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="96" android:centerY="34" android:gradientRadius="50" android:type="radial">
+                    <item android:color="#4AC5D8F0" android:offset="0.0" />
+                    <item android:color="#229EB8DB" android:offset="0.54" />
+                    <item android:color="#009EB8DB" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M142,26 m-56,0 a56,56 0 1,0 112,0 a56,56 0 1,0 -112,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="142" android:centerY="26" android:gradientRadius="56" android:type="radial">
+                    <item android:color="#52D1E2F5" android:offset="0.0" />
+                    <item android:color="#269EB8DB" android:offset="0.55" />
+                    <item android:color="#009EB8DB" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M276,34 m-52,0 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="276" android:centerY="34" android:gradientRadius="52" android:type="radial">
+                    <item android:color="#4CC5D8F0" android:offset="0.0" />
+                    <item android:color="#209EB8DB" android:offset="0.55" />
+                    <item android:color="#009EB8DB" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Shaded cool cloud underside -->
+        <path android:pathData="M142,46 m-62,0 a62,62 0 1,0 124,0 a62,62 0 1,0 -124,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="142" android:centerY="46" android:gradientRadius="62" android:type="radial">
+                    <item android:color="#30507099" android:offset="0.0" />
+                    <item android:color="#00507099" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Twin (-380) -->
+        <path android:pathData="M-284,34 m-50,0 a50,50 0 1,0 100,0 a50,50 0 1,0 -100,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="-284" android:centerY="34" android:gradientRadius="50" android:type="radial">
+                    <item android:color="#4AC5D8F0" android:offset="0.0" />
+                    <item android:color="#229EB8DB" android:offset="0.54" />
+                    <item android:color="#009EB8DB" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M-238,26 m-56,0 a56,56 0 1,0 112,0 a56,56 0 1,0 -112,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="-238" android:centerY="26" android:gradientRadius="56" android:type="radial">
+                    <item android:color="#52D1E2F5" android:offset="0.0" />
+                    <item android:color="#269EB8DB" android:offset="0.55" />
+                    <item android:color="#009EB8DB" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M-104,34 m-52,0 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="-104" android:centerY="34" android:gradientRadius="52" android:type="radial">
+                    <item android:color="#4CC5D8F0" android:offset="0.0" />
+                    <item android:color="#209EB8DB" android:offset="0.55" />
+                    <item android:color="#009EB8DB" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M-238,46 m-62,0 a62,62 0 1,0 124,0 a62,62 0 1,0 -124,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:centerX="-238" android:centerY="46" android:gradientRadius="62" android:type="radial">
+                    <item android:color="#30507099" android:offset="0.0" />
+                    <item android:color="#00507099" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+
+    <!-- Far tapered rain droplets (1080ms, dx=-38, dy=176; twin at x+38, y-176) -->
+    <group android:name="rain_far_group">
+        <path
+            android:fillColor="#48CEE9FF"
+            android:pathData="
+                M34,18 L30.7,32.0 L31.5,32.2 Z
+                M78,94 L74.7,108.0 L75.5,108.2 Z
+                M126,38 L122.7,52.0 L123.5,52.2 Z
+                M176,120 L172.7,134.0 L173.5,134.2 Z
+                M222,24 L218.7,38.0 L219.5,38.2 Z
+                M268,96 L264.7,110.0 L265.5,110.2 Z
+                M318,48 L314.7,62.0 L315.5,62.2 Z
+                M356,112 L352.7,126.0 L353.5,126.2 Z
+                M72,-158 L68.7,-144.0 L69.5,-143.8 Z
+                M116,-82 L112.7,-68.0 L113.5,-67.8 Z
+                M164,-138 L160.7,-124.0 L161.5,-123.8 Z
+                M214,-56 L210.7,-42.0 L211.5,-41.8 Z
+                M260,-152 L256.7,-138.0 L257.5,-137.8 Z
+                M306,-80 L302.7,-66.0 L303.5,-65.8 Z
+                M356,-128 L352.7,-114.0 L353.5,-113.8 Z
+                M394,-64 L390.7,-50.0 L391.5,-49.8 Z" />
+    </group>
+
+    <!-- Mid tapered rain droplets (760ms, dx=-48, dy=176; twin at x+48, y-176) -->
+    <group android:name="rain_mid_group">
+        <path
+            android:fillColor="#72E0F2FF"
+            android:pathData="
+                M56,14 L50.8,33.0 L51.9,33.3 Z
+                M106,80 L100.8,99.0 L101.9,99.3 Z
+                M154,26 L148.8,45.0 L149.9,45.3 Z
+                M202,102 L196.8,121.0 L197.9,121.3 Z
+                M250,42 L244.8,61.0 L245.9,61.3 Z
+                M296,118 L290.8,137.0 L291.9,137.3 Z
+                M340,22 L334.8,41.0 L335.9,41.3 Z
+                M104,-162 L98.8,-143.0 L99.9,-142.7 Z
+                M154,-96 L148.8,-77.0 L149.9,-76.7 Z
+                M202,-150 L196.8,-131.0 L197.9,-130.7 Z
+                M250,-74 L244.8,-55.0 L245.9,-54.7 Z
+                M298,-134 L292.8,-115.0 L293.9,-114.7 Z
+                M344,-58 L338.8,-39.0 L339.9,-38.7 Z
+                M388,-154 L382.8,-135.0 L383.9,-134.7 Z" />
+    </group>
+
+    <!-- Subtle ground splash mist -->
+    <path android:pathData="M0,126 L360,126 L360,160 L0,160 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="0" android:startY="126" android:endX="0" android:endY="160" android:type="linear">
+                <item android:color="#00B5D8FF" android:offset="0.0" />
+                <item android:color="#2AB5D8FF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

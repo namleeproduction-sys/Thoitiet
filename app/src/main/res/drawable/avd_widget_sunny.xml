@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/vec_widget_sunny">
+    <target
+        android:name="sun_halo_group"
+        android:animation="@animator/anim_pulse_scale_x" />
+    <target
+        android:name="sun_halo_group"
+        android:animation="@animator/anim_pulse_scale_y" />
+    <target
+        android:name="sun_shafts_group"
+        android:animation="@animator/anim_beam_sway" />
+    <target
+        android:name="motes_group_a"
+        android:animation="@animator/anim_mote_float_y" />
+    <target
+        android:name="motes_group_a"
+        android:animation="@animator/anim_mote_float_x" />
+    <target
+        android:name="motes_group_b"
+        android:animation="@animator/anim_mote_float_x" />
+    <target
+        android:name="mote_path_a"
+        android:animation="@animator/anim_twinkle_a" />
+    <target
+        android:name="mote_path_b"
+        android:animation="@animator/anim_twinkle_b" />
+</animated-vector>
