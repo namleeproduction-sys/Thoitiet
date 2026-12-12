@@ -15,7 +15,10 @@ android {
   defaultConfig {
     val ciVersionCode = providers.gradleProperty("appVersionCode").orNull?.toIntOrNull() ?: 1
     val ciVersionName = providers.gradleProperty("appVersionName").orNull?.takeIf { it.isNotBlank() } ?: "1.0"
-    val ciDefaultGithubRepo = providers.gradleProperty("defaultGithubRepo").orNull?.trim().orEmpty()
+    val ciDefaultGithubRepo = providers.gradleProperty("defaultGithubRepo").orNull?.trim()
+      ?.takeIf { it.isNotBlank() }
+      ?: "namleeproduction-sys/Thoitiet"
+    val safeDefaultGithubRepo = ciDefaultGithubRepo
       .replace("\\", "")
       .replace("\"", "")
 
@@ -24,7 +27,7 @@ android {
     targetSdk = 36
     versionCode = ciVersionCode
     versionName = ciVersionName
-    buildConfigField("String", "DEFAULT_GITHUB_REPO", "\"$ciDefaultGithubRepo\"")
+    buildConfigField("String", "DEFAULT_GITHUB_REPO", "\"$safeDefaultGithubRepo\"")
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

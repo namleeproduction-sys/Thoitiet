@@ -73,6 +73,7 @@ object UpdateUrlValidator {
         "github.com",
         "www.github.com",
         "api.github.com",
+        "raw.githubusercontent.com",
         "objects.githubusercontent.com",
         "releases.githubusercontent.com",
         "release-assets.githubusercontent.com"
@@ -80,6 +81,8 @@ object UpdateUrlValidator {
 
     fun normalizeGitHubRepo(raw: String): String? {
         val cleaned = raw.trim()
+            .removePrefix("https://api.github.com/repos/")
+            .removePrefix("http://api.github.com/repos/")
             .removePrefix("https://github.com/")
             .removePrefix("http://github.com/")
             .removePrefix("https://www.github.com/")

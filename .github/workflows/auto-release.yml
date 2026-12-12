@@ -33,18 +33,40 @@ jobs:
         with:
           fetch-depth: 10
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
           cache: gradle
 
+      - name: Set up Android SDK & accept licenses
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 36 & accept licenses
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "build-tools;36.0.0" "platforms;android-36" || true
+          sdkmanager "platforms;android-36.1" || true
+
       - name: Prepare consistent signing keystore
+        shell: bash
         run: |
           if [ -f "debug.keystore.base64" ]; then
             base64 -d debug.keystore.base64 > debug.keystore
             echo "Decoded shared debug.keystore for seamless in-place OTA upgrades."
+          elif [ ! -f "debug.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+            echo "Generated fallback debug.keystore."
           fi
 
       - name: Compute automatic version & changelog
@@ -53,7 +75,7 @@ jobs:
         run: |
           VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
           VERSION_NAME="1.0.${VERSION_CODE}"
-          TAG_NAME="v${VERSION_NAME}+${VERSION_CODE}"
+          TAG_NAME="v${VERSION_NAME}"
           APK_NAME="ThoiTiet-v${VERSION_NAME}.apk"
           PUBLISHED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
 
@@ -91,23 +113,43 @@ jobs:
             --no-daemon
 
       - name: Prepare APK and update.json manifest
+        shell: bash
+        env:
+          REPO_SLUG: ${{ github.repository }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          TAG_NAME: ${{ steps.meta.outputs.tag_name }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+          PUBLISHED_AT: ${{ steps.meta.outputs.published_at }}
         run: |
           mkdir -p release-assets
-          cp app/build/outputs/apk/debug/app-debug.apk "release-assets/${{ steps.meta.outputs.apk_name }}"
+          cp app/build/outputs/apk/debug/app-debug.apk "release-assets/${APK_NAME}"
 
-          DOWNLOAD_URL="https://github.com/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag_name }}/${{ steps.meta.outputs.apk_name }}"
-          CHANGELOG_SINGLE="$(tr '\n' ' ' < release_notes.md | sed 's/"/\\"/g')"
+          python3 - <<'PYEOF'
+          import json, os
 
-          cat > release-assets/update.json <<EOF
-          {
-            "versionCode": ${{ steps.meta.outputs.version_code }},
-            "versionName": "${{ steps.meta.outputs.version_name }}",
-            "title": "Thời tiết v${{ steps.meta.outputs.version_name }}",
-            "changelog": "${CHANGELOG_SINGLE}",
-            "updateUrl": "${DOWNLOAD_URL}",
-            "publishedAt": "${{ steps.meta.outputs.published_at }}"
+          repo = os.environ["REPO_SLUG"]
+          version_code = int(os.environ["VERSION_CODE"])
+          version_name = os.environ["VERSION_NAME"]
+          tag_name = os.environ["TAG_NAME"]
+          apk_name = os.environ["APK_NAME"]
+          published_at = os.environ["PUBLISHED_AT"]
+
+          with open("release_notes.md", "r", encoding="utf-8") as f:
+              changelog = f.read().strip()
+
+          manifest = {
+              "versionCode": version_code,
+              "versionName": version_name,
+              "title": f"Thời tiết v{version_name}",
+              "changelog": changelog,
+              "updateUrl": f"https://github.com/{repo}/releases/download/{tag_name}/{apk_name}",
+              "publishedAt": published_at,
           }
-          EOF
+
+          with open("release-assets/update.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+          PYEOF
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2

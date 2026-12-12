@@ -7,6 +7,7 @@ import com.example.BuildConfig
 import com.example.data.api.WeatherNetworkClient
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
+import com.squareup.moshi.Types
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -48,6 +49,12 @@ sealed interface RemoteCheckResult {
     data class Failure(val message: String) : RemoteCheckResult
 }
 
+private sealed interface HttpFetchResult {
+    data class Success(val body: String) : HttpFetchResult
+    data class HttpError(val code: Int, val message: String) : HttpFetchResult
+    data class NetworkError(val message: String) : HttpFetchResult
+}
+
 object RemoteReleaseChecker {
     private const val MAX_RESPONSE_BYTES = 262_144L // 256 KB safety cap
     private val versionCodeHintRegex = Regex(
@@ -58,13 +65,15 @@ object RemoteReleaseChecker {
 
     private val moshi = WeatherNetworkClient.moshi
     private val githubReleaseAdapter = moshi.adapter(GitHubLatestReleaseDto::class.java)
+    private val githubReleaseListType = Types.newParameterizedType(List::class.java, GitHubLatestReleaseDto::class.java)
+    private val githubReleaseListAdapter = moshi.adapter<List<GitHubLatestReleaseDto>>(githubReleaseListType)
     private val customManifestAdapter = moshi.adapter(CustomReleaseManifestDto::class.java)
 
     private val httpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
-            .connectTimeout(8, TimeUnit.SECONDS)
-            .readTimeout(8, TimeUnit.SECONDS)
-            .writeTimeout(8, TimeUnit.SECONDS)
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(15, TimeUnit.SECONDS)
+            .writeTimeout(15, TimeUnit.SECONDS)
             .followRedirects(true)
             .followSslRedirects(false)
             .addNetworkInterceptor { chain ->
@@ -83,43 +92,79 @@ object RemoteReleaseChecker {
                 "Tên kho GitHub không hợp lệ. Vui lòng nhập theo dạng ten-tai-khoan/ten-du-an."
             )
 
-        val apiUrl = "https://api.github.com/repos/$repo/releases/latest"
-        val bodyText = fetchBoundedJson(
-            url = apiUrl,
-            headers = mapOf(
-                "Accept" to "application/vnd.github+json",
-                "Cache-Control" to "no-cache",
-                "User-Agent" to "ThoiTiet-Android/${BuildConfig.VERSION_NAME}"
-            )
-        ).getOrElse { err ->
-            return@withContext RemoteCheckResult.Failure(err.message ?: "Không thể kết nối GitHub Releases.")
+        val headers = mapOf(
+            "Accept" to "application/vnd.github+json",
+            "X-GitHub-Api-Version" to "2022-11-28",
+            "Cache-Control" to "no-cache",
+            "User-Agent" to "ThoiTiet-Android/${BuildConfig.VERSION_NAME}"
+        )
+
+        val latestUrl = "https://api.github.com/repos/$repo/releases/latest"
+        val resolvedDto: GitHubLatestReleaseDto = when (val latestRes = fetchBoundedJsonRaw(latestUrl, headers)) {
+            is HttpFetchResult.Success -> {
+                runCatching { githubReleaseAdapter.fromJson(latestRes.body) }.getOrNull()
+                    ?: return@withContext RemoteCheckResult.Failure("Dữ liệu bản phát hành từ GitHub không đúng định dạng.")
+            }
+
+            is HttpFetchResult.HttpError -> {
+                if (latestRes.code != 404) {
+                    return@withContext RemoteCheckResult.Failure(latestRes.message)
+                }
+                // /releases/latest returns 404 for prereleases, non-latest releases, empty releases, or private repos.
+                // Fallback to /releases list to pick up prereleases/manual releases and diagnose Private vs Empty cleanly.
+                val listUrl = "https://api.github.com/repos/$repo/releases?per_page=10"
+                when (val listRes = fetchBoundedJsonRaw(listUrl, headers)) {
+                    is HttpFetchResult.Success -> {
+                        val releases = runCatching { githubReleaseListAdapter.fromJson(listRes.body) }.getOrNull().orEmpty()
+                        val candidate = releases.firstOrNull { !it.draft && !it.tagName.isNullOrBlank() }
+                        candidate ?: return@withContext RemoteCheckResult.Failure(
+                            "Đã kết nối kho GitHub ($repo), nhưng chưa có bản Release nào. Hãy vào mục Actions trên GitHub xem tiến trình tự build APK hoặc đẩy mã nguồn lên nhánh main."
+                        )
+                    }
+
+                    is HttpFetchResult.HttpError -> {
+                        return@withContext if (listRes.code == 404) {
+                            RemoteCheckResult.Failure(
+                                "Không truy cập được kho GitHub ($repo). Hãy kiểm tra đúng tên kho và chuyển kho từ Riêng tư (Private) sang Công khai (Public) trong Settings trên GitHub."
+                            )
+                        } else {
+                            RemoteCheckResult.Failure(listRes.message)
+                        }
+                    }
+
+                    is HttpFetchResult.NetworkError -> {
+                        return@withContext RemoteCheckResult.Failure(listRes.message)
+                    }
+                }
+            }
+
+            is HttpFetchResult.NetworkError -> {
+                return@withContext RemoteCheckResult.Failure(latestRes.message)
+            }
         }
 
-        val dto = runCatching { githubReleaseAdapter.fromJson(bodyText) }.getOrNull()
-            ?: return@withContext RemoteCheckResult.Failure("Dữ liệu bản phát hành từ GitHub không đúng định dạng.")
-
-        if (dto.draft) {
+        if (resolvedDto.draft) {
             return@withContext RemoteCheckResult.AlreadyUpToDate(
                 currentVersionLabel = BuildConfig.VERSION_NAME,
                 sourceLabel = "GitHub ($repo)"
             )
         }
 
-        val tagName = dto.tagName?.trim().orEmpty()
+        val tagName = resolvedDto.tagName?.trim().orEmpty()
         if (tagName.isBlank()) {
             return@withContext RemoteCheckResult.Failure("Bản phát hành trên GitHub chưa có thẻ phiên bản (tag_name).")
         }
 
         val cleanVersionName = tagName.removePrefix("v").removePrefix("V").substringBefore('+')
         val inferredCode = plusBuildRegex.find(tagName)?.groupValues?.getOrNull(1)?.toIntOrNull()
-            ?: dto.body?.let { versionCodeHintRegex.find(it)?.groupValues?.getOrNull(1)?.toIntOrNull() }
+            ?: resolvedDto.body?.let { versionCodeHintRegex.find(it)?.groupValues?.getOrNull(1)?.toIntOrNull() }
 
         // Prefer verified direct GitHub .apk release asset for 1-tap download, falling back to release page
-        val apkAssetUrl = dto.assets
+        val apkAssetUrl = resolvedDto.assets
             ?.firstOrNull { it.name?.endsWith(".apk", ignoreCase = true) == true }
             ?.browserDownloadUrl
             ?.let { UpdateUrlValidator.validateGitHubReleaseUrl(it) }
-        val htmlPageUrl = dto.htmlUrl?.let { UpdateUrlValidator.validateGitHubReleaseUrl(it) }
+        val htmlPageUrl = resolvedDto.htmlUrl?.let { UpdateUrlValidator.validateGitHubReleaseUrl(it) }
         val safeTargetUrl = apkAssetUrl ?: htmlPageUrl
             ?: return@withContext RemoteCheckResult.Failure("Liên kết phát hành không thuộc máy chủ HTTPS hợp lệ của GitHub.")
 
@@ -140,12 +185,12 @@ object RemoteReleaseChecker {
         val release = RemoteReleaseInfo(
             versionName = cleanVersionName.ifBlank { tagName },
             versionCode = inferredCode,
-            releaseTitle = dto.name?.trim().takeUnless { it.isNullOrBlank() } ?: "Phiên bản $cleanVersionName",
-            changelog = dto.body?.trim().takeUnless { it.isNullOrBlank() }
+            releaseTitle = resolvedDto.name?.trim().takeUnless { it.isNullOrBlank() } ?: "Phiên bản $cleanVersionName",
+            changelog = resolvedDto.body?.trim().takeUnless { it.isNullOrBlank() }
                 ?.take(800)
                 ?: "Cải thiện hiệu năng, độ ổn định và giao diện thời tiết.",
             releasePageUrl = safeTargetUrl,
-            publishedAtLabel = formatIsoDateShort(dto.publishedAt),
+            publishedAtLabel = formatIsoDateShort(resolvedDto.publishedAt),
             sourceLabel = "GitHub Releases ($repo)"
         )
         RemoteCheckResult.UpdateFound(release)
@@ -157,15 +202,15 @@ object RemoteReleaseChecker {
                 "Liên kết JSON phải bắt đầu bằng https:// và dùng tên miền công khai hợp lệ."
             )
 
-        val bodyText = fetchBoundedJson(
-            url = safeManifestUrl,
-            headers = mapOf(
-                "Accept" to "application/json",
-                "Cache-Control" to "no-cache",
-                "User-Agent" to "ThoiTiet-Android/${BuildConfig.VERSION_NAME}"
-            )
-        ).getOrElse { err ->
-            return@withContext RemoteCheckResult.Failure(err.message ?: "Không thể tải tệp kiểm tra phiên bản.")
+        val headers = mapOf(
+            "Accept" to "application/json",
+            "Cache-Control" to "no-cache",
+            "User-Agent" to "ThoiTiet-Android/${BuildConfig.VERSION_NAME}"
+        )
+        val bodyText = when (val res = fetchBoundedJsonRaw(safeManifestUrl, headers)) {
+            is HttpFetchResult.Success -> res.body
+            is HttpFetchResult.HttpError -> return@withContext RemoteCheckResult.Failure(res.message)
+            is HttpFetchResult.NetworkError -> return@withContext RemoteCheckResult.Failure(res.message)
         }
 
         val dto = runCatching { customManifestAdapter.fromJson(bodyText) }.getOrNull()
@@ -221,27 +266,44 @@ object RemoteReleaseChecker {
         }
     }
 
-    private fun fetchBoundedJson(url: String, headers: Map<String, String>): Result<String> {
-        return runCatching {
+    private fun fetchBoundedJsonRaw(url: String, headers: Map<String, String>): HttpFetchResult {
+        return try {
             val builder = Request.Builder().url(url).get()
             headers.forEach { (k, v) -> builder.header(k, v) }
             httpClient.newCall(builder.build()).execute().use { response ->
                 when (response.code) {
                     in 200..299 -> {
                         val source = response.body?.source()
-                            ?: throw IOException("Phản hồi rỗng từ máy chủ cập nhật.")
+                            ?: return HttpFetchResult.NetworkError("Phản hồi rỗng từ máy chủ cập nhật.")
                         source.request(MAX_RESPONSE_BYTES + 1)
                         val buffer = source.buffer
                         if (buffer.size > MAX_RESPONSE_BYTES) {
-                            throw IOException("Dữ liệu phản hồi vượt quá giới hạn an toàn.")
+                            return HttpFetchResult.NetworkError("Dữ liệu phản hồi vượt quá giới hạn an toàn.")
                         }
-                        buffer.clone().readUtf8()
+                        HttpFetchResult.Success(buffer.clone().readUtf8())
                     }
-                    404 -> throw IOException("Chưa có bản phát hành (Release) nào được công bố tại địa chỉ này.")
-                    403, 429 -> throw IOException("Máy chủ đang giới hạn tần suất truy vấn, vui lòng thử lại sau ít phút.")
-                    else -> throw IOException("Máy chủ trả về mã lỗi HTTP ${response.code}.")
+                    404 -> HttpFetchResult.HttpError(
+                        404,
+                        "Chưa có bản phát hành (Release) nào được công bố tại địa chỉ này."
+                    )
+                    403, 429 -> HttpFetchResult.HttpError(
+                        response.code,
+                        "GitHub đang giới hạn tần suất truy vấn (HTTP ${response.code}), vui lòng thử lại sau ít phút."
+                    )
+                    else -> HttpFetchResult.HttpError(
+                        response.code,
+                        "Máy chủ cập nhật trả về mã lỗi HTTP ${response.code}."
+                    )
                 }
             }
+        } catch (e: IOException) {
+            HttpFetchResult.NetworkError(
+                "Không thể kết nối tới máy chủ cập nhật. Hãy kiểm tra Wi-Fi/4G trên điện thoại."
+            )
+        } catch (e: Exception) {
+            HttpFetchResult.NetworkError(
+                e.localizedMessage ?: "Lỗi kết nối khi kiểm tra bản cập nhật."
+            )
         }
     }
 
